@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Atri Bhowmik | Children's English Communication Expert</title>
+    
+    <!-- External Assets -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Nunito', 'sans-serif'] },
+                    colors: { primary: '#2563eb', accent: '#fbbf24' },
+                    borderRadius: { '3xl': '1.5rem' }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #f0f4f8;
+            background-image: radial-gradient(circle at top right, #e0e7ff 0%, transparent 40%),
+                              radial-gradient(circle at bottom left, #fef3c7 0%, transparent 40%);
+            background-attachment: fixed;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+        }
+        .view-section { display: none; }
+        .view-section.active { display: block; animation: fadeIn 0.4s ease-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .btn-touch { min-height: 44px; transition: all 0.2s; }
+        .btn-touch:active { transform: scale(0.97); }
+    </style>
+</head>
+<body class="text-slate-800 antialiased min-h-screen flex flex-col">
+
+    <!-- Navbar -->
+    <nav class="fixed w-full top-0 z-50 glass-card border-b border-white/40">
+        <div class="max-w-6xl mx-auto px-4 h-20 flex justify-between items-center">
+            <div class="flex items-center cursor-pointer" onclick="location.reload()">
+                <div class="w-10 h-10 rounded-full bg-primary text-white flex items-center justify-center text-xl font-bold mr-3 shadow-lg">AB</div>
+                <span class="font-bold text-xl tracking-tight">Atri Bhowmik</span>
+            </div>
+
+            <div class="hidden md:flex items-center space-x-8">
+                <button class="nav-trigger font-semibold text-slate-600 hover:text-primary" data-target="landing-view">Home</button>
+                <button class="nav-trigger font-semibold text-slate-600 hover:text-primary" data-target="dashboard-view">Parent Portal</button>
+                <button id="auth-btn-desktop" class="bg-primary text-white px-6 py-2 rounded-full font-bold shadow-md hover:bg-blue-700 btn-touch">Login</button>
+            </div>
+
+            <button id="mobile-toggle" class="md:hidden text-2xl p-2 btn-touch"><i class="fas fa-bars"></i></button>
+        </div>
+
+        <div id="mobile-menu" class="hidden bg-white border-t border-slate-100 flex flex-col p-4 space-y-4 shadow-xl">
+            <button class="nav-trigger text-left font-bold p-3 rounded-xl hover:bg-slate-50" data-target="landing-view">Home</button>
+            <button class="nav-trigger text-left font-bold p-3 rounded-xl hover:bg-slate-50" data-target="dashboard-view">Parent Portal</button>
+            <button id="auth-btn-mobile" class="bg-primary text-white p-3 rounded-xl font-bold">Login</button>
+        </div>
+    </nav>
+
+    <main class="flex-grow pt-28 pb-12 px-4 max-w-6xl mx-auto w-full">
+        
+        <!-- View 1: Landing -->
+        <section id="landing-view" class="view-section active">
+            <div class="flex flex-col lg:flex-row items-center gap-12 py-8">
+                <div class="lg:w-1/2 text-center lg:text-left space-y-6">
+                    <h1 class="text-4xl md:text-6xl font-extrabold leading-tight">Empowering Children via <span class="text-primary">Fluent English</span>.</h1>
+                    <p class="text-lg text-slate-600">Expert English communication training tailored for young minds. Build confidence, clarity, and character.</p>
+                    <button class="nav-trigger bg-accent text-slate-900 px-8 py-4 rounded-full font-bold shadow-lg text-lg btn-touch" data-target="dashboard-view">Get Started <i class="fas fa-arrow-right ml-2"></i></button>
+                </div>
+                <div class="lg:w-1/2 glass-card p-4 rounded-3xl shadow-2xl">
+                    <div class="aspect-video bg-slate-100 rounded-2xl flex items-center justify-center text-slate-400">
+                        <i class="fas fa-graduation-cap text-6xl"></i>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- View 2: Auth -->
+        <section id="auth-view" class="view-section">
+            <div class="max-w-md mx-auto glass-card p-8 rounded-3xl shadow-xl">
+                <h2 id="auth-title" class="text-2xl font-bold text-center mb-6">Parent Login</h2>
+                <div id="auth-err" class="hidden bg-red-50 text-red-600 p-3 rounded-xl text-sm mb-4 border border-red-100"></div>
+                <form id="auth-form" class="space-y-4">
+                    <input type="email" id="auth-email" placeholder="Email Address" required class="w-full p-4 rounded-2xl border bg-white/50 focus:ring-2 focus:ring-primary outline-none">
+                    <input type="password" id="auth-password" placeholder="Password" required class="w-full p-4 rounded-2xl border bg-white/50 focus:ring-2 focus:ring-primary outline-none">
+                    <button type="submit" id="auth-submit" class="w-full bg-primary text-white py-4 rounded-2xl font-bold shadow-md btn-touch">Sign In</button>
+                </form>
+                <p class="text-center mt-6 text-sm text-slate-600">
+                    <span id="auth-toggle-msg">Don't have an account?</span>
+                    <button id="auth-toggle-btn" class="text-primary font-bold underline ml-1">Sign Up</button>
+                </p>
+            </div>
+        </section>
+
+        <!-- View 3: Dashboard -->
+        <section id="dashboard-view" class="view-section">
+            <div class="flex justify-between items-center mb-8">
+                <h2 class="text-3xl font-bold">Portal Dashboard</h2>
+                <span id="user-display" class="bg-blue-50 px-4 py-1 rounded-full text-xs font-bold text-primary border border-blue-100"></span>
+            </div>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="glass-card p-8 rounded-3xl h-fit">
+                    <h3 class="text-xl font-bold mb-4"><i class="fas fa-envelope-open-text mr-2 text-primary"></i> Direct Inquiry</h3>
+                    <div id="msg-status" class="hidden p-4 rounded-xl text-sm mb-4 font-bold"></div>
+                    <form id="contact-form" class="space-y-4">
+                        <input type="text" id="c-name" placeholder="Child's Name" required class="w-full p-3 rounded-xl border bg-white/50">
+                        <select id="c-sub" class="w-full p-3 rounded-xl border bg-white/50">
+                            <option>Progress Update</option>
+                            <option>Booking/Schedule</option>
+                            <option>General Feedback</option>
+                        </select>
+                        <textarea id="c-msg" placeholder="Your Message" rows="4" required class="w-full p-3 rounded-xl border bg-white/50"></textarea>
+                        <button type="submit" class="w-full bg-slate-800 text-white py-4 rounded-2xl font-bold btn-touch">Log & Send Email</button>
+                    </form>
+                </div>
+                <div class="space-y-4">
+                    <div class="glass-card p-6 rounded-3xl border-l-4 border-primary">
+                        <h4 class="font-bold">Next Class</h4>
+                        <p class="text-sm text-slate-600">Monday, 4:00 PM - Spoken English Level 1</p>
+                    </div>
+                    <div class="glass-card p-6 rounded-3xl border-l-4 border-accent">
+                        <h4 class="font-bold">New Material Available</h4>
+                        <p class="text-sm text-slate-600">Vocabulary Worksheet #4 is now ready in the downloads section.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="p-8 text-center text-slate-400 text-sm border-t border-white/20">
+        <p>&copy; 2026 Atri English Academy. Professional Communication Coaching.</p>
+    </footer>
+
+    <!-- Firebase Logic -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // FIXED CONFIGURATION
+        const firebaseConfig = {
+  apiKey: "AIzaSyCF4rHLDj3CRs2RIZzswzlbrmCGKp-Mh5U",
+  authDomain: "atri-english-academy-9b92b.firebaseapp.com",
+  projectId: "atri-english-academy-9b92b",
+  storageBucket: "atri-english-academy-9b92b.firebasestorage.app",
+  messagingSenderId: "725717191583",
+  appId: "1:725717191583:web:300d50c024891123f9cbaa"
+};
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        let user = null;
+        let isLogin = true;
+
+        // View Router
+        function showView(id) {
+            if (id === 'dashboard-view' && !user) {
+                id = 'auth-view';
+                const err = document.getElementById('auth-err');
+                err.textContent = "Please sign in to access the portal.";
+                err.classList.remove('hidden');
+            }
+            document.querySelectorAll('.view-section').forEach(v => v.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+            document.getElementById('mobile-menu').classList.add('hidden');
+            window.scrollTo(0, 0);
+        }
+
+        // Auth Listeners
+        onAuthStateChanged(auth, (u) => {
+            user = u;
+            const btnD = document.getElementById('auth-btn-desktop');
+            const btnM = document.getElementById('auth-btn-mobile');
+            const display = document.getElementById('user-display');
+            
+            if (u) {
+                btnD.textContent = btnM.textContent = 'Logout';
+                display.textContent = u.email;
+            } else {
+                btnD.textContent = btnM.textContent = 'Login';
+                display.textContent = '';
+                if (document.getElementById('dashboard-view').classList.contains('active')) showView('landing-view');
+            }
+        });
+
+        // Event Handling
+        document.addEventListener('DOMContentLoaded', () => {
+            // Mobile Menu
+            document.getElementById('mobile-toggle').onclick = () => document.getElementById('mobile-menu').classList.toggle('hidden');
+
+            // Nav Triggers
+            document.querySelectorAll('.nav-trigger').forEach(b => {
+                b.onclick = () => showView(b.dataset.target);
+            });
+
+            // Auth Navbar Buttons
+            const handleAuthNav = () => user ? signOut(auth) : showView('auth-view');
+            document.getElementById('auth-btn-desktop').onclick = handleAuthNav;
+            document.getElementById('auth-btn-mobile').onclick = handleAuthNav;
+
+            // Auth Toggle
+            document.getElementById('auth-toggle-btn').onclick = () => {
+                isLogin = !isLogin;
+                document.getElementById('auth-title').textContent = isLogin ? 'Parent Login' : 'Create Account';
+                document.getElementById('auth-submit').textContent = isLogin ? 'Sign In' : 'Sign Up';
+                document.getElementById('auth-toggle-msg').textContent = isLogin ? "Don't have an account?" : "Already have an account?";
+                document.getElementById('auth-toggle-btn').textContent = isLogin ? 'Sign Up' : 'Login';
+            };
+
+            // Auth Submission
+            document.getElementById('auth-form').onsubmit = async (e) => {
+                e.preventDefault();
+                const email = document.getElementById('auth-email').value;
+                const pass = document.getElementById('auth-password').value;
+                const btn = document.getElementById('auth-submit');
+                const err = document.getElementById('auth-err');
+                
+                btn.disabled = true;
+                btn.textContent = 'Authenticating...';
+                err.classList.add('hidden');
+
+                try {
+                    if (isLogin) await signInWithEmailAndPassword(auth, email, pass);
+                    else await createUserWithEmailAndPassword(auth, email, pass);
+                    showView('dashboard-view');
+                } catch (e) {
+                    err.textContent = "Auth Error: " + e.message.split('/')[1]?.replace(')', '') || e.message;
+                    err.classList.remove('hidden');
+                } finally {
+                    btn.disabled = false;
+                    btn.textContent = isLogin ? 'Sign In' : 'Sign Up';
+                }
+            };
+
+            // Inquiry Submission
+            document.getElementById('contact-form').onsubmit = async (e) => {
+                e.preventDefault();
+                const status = document.getElementById('msg-status');
+                const btn = e.target.querySelector('button');
+                
+                status.className = 'p-4 rounded-xl text-sm mb-4 font-bold bg-blue-50 text-blue-600';
+                status.textContent = 'Logging to database...';
+                status.classList.remove('hidden');
+                btn.disabled = true;
+
+                try {
+                    await addDoc(collection(db, 'artifacts/atri-english-academy-portal/public/data/inquiries'), {
+                        name: document.getElementById('c-name').value,
+                        subject: document.getElementById('c-sub').value,
+                        message: document.getElementById('c-msg').value,
+                        email: user.email,
+                        at: serverTimestamp()
+                    });
+
+                    status.className = 'p-4 rounded-xl text-sm mb-4 font-bold bg-green-50 text-green-600';
+                    status.textContent = 'Logged! Launching your email client...';
+                    
+                    const mailto = `mailto:bhowmikatri225@gmail.com?subject=Portal Inquiry: ${document.getElementById('c-sub').value}&body=Name: ${document.getElementById('c-name').value}%0D%0AMessage: ${document.getElementById('c-msg').value}`;
+                    
+                    setTimeout(() => { window.location.href = mailto; }, 1000);
+                } catch (err) {
+                    status.className = 'p-4 rounded-xl text-sm mb-4 font-bold bg-red-50 text-red-600';
+                    status.textContent = 'Database error. Please check your connection.';
+                } finally {
+                    btn.disabled = false;
+                }
+            };
+        });
+    </script>
+</body>
+</html>
+
